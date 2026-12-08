@@ -16,7 +16,20 @@ git clone https://github.com/shreyaskothakonda/motion-atlas.git && cd motion-atl
 cd studio && npm install
 ```
 
-`setup.sh` needs `uv` and `ffmpeg` (`brew install uv ffmpeg`). It builds a Python 3.12 venv; the models (about 3 GB) download the first time they're used. The studio needs Node 20+ and Google Chrome.
+```bash
+npx playwright install chromium
+```
+
+`setup.sh` needs `uv`, `ffmpeg` and `espeak-ng` (`brew install uv ffmpeg espeak-ng`). It builds a Python 3.12 venv; the models (about 3 GB, plus about 330 MB for the Kokoro voice) download the first time they're used. The studio needs Node 20+ and Google Chrome. The last line installs the headless Chromium that Playwright captures product footage with (run it in `studio/`).
+
+## Default tools
+
+| Job | Tool |
+|---|---|
+| Footage of a real app or website | Playwright + headless Chromium: a script per take clicks and types through the real product at human speed (`templates/capture.mjs`) |
+| Build and render each video | Remotion (React): one composition per video in `studio/` |
+| Final files | ffmpeg: H.264 web MP4 and poster (`atlas encode`) |
+| Voice-over, only when you ask for one | Kokoro TTS, local and free (`atlas tts`), with WebVTT captions |
 
 ## Copy prompt
 
@@ -72,7 +85,7 @@ The make-video workflow:
 2. measures your music's beat grid;
 3. writes a style plan and a beat sheet (no approval stop);
 4. builds the composition in `studio/`;
-5. renders to `jobs/spring-launch/out/`;
+5. renders to `jobs/spring-launch/out/` and encodes the web file and poster with ffmpeg;
 6. writes `CHECK.md`: every planned cut vs where it landed, and pace and beat-lock next to the references.
 7. sends you the final video for review. That's the first time it asks you for anything.
 
@@ -139,6 +152,9 @@ Each fit carries its rms error and the After Effects keyframe influence. `TESTIN
 | `atlas board <name> <frame…>` | stills of the composition at those frames, tiled into `board/board.png` |
 | `atlas render <name>` | render to `jobs/<name>/out/<name>.mp4` |
 | `atlas check <name> [--full]` | audit the render, write CHECK.md |
+| `atlas encode <name> [crf] [poster-second]` | ffmpeg: `<name>-web.mp4` (H.264, faststart, CRF 23) and `<name>.jpg` poster from the render |
+| `atlas tts <name> [--only N]` | Kokoro voice-over from `jobs/<name>/vo.json`: one wav per line, `out/<name>.vtt`, and the `voice.lines` props |
+| `node jobs/<name>/capture.mjs <out>` | Playwright capture of the real product (copy from `templates/capture.mjs`): `<out>.mp4` CRF 14 source clip + `<out>.events.json` |
 | `pbpaste \| atlas apply <name>` | write the files from a chat reply (`=== path ===` sections) into the job; refuses paths outside it, backs up what it replaces |
 | `atlas audit <file/URL/slug> [--slug s] [--only a,b] [--force a,b\|all]` | audit a reference into the library |
 | `atlas peek <slug> <frames> [cols]` | contact sheet of any frames, e.g. `100:140:2` |
@@ -155,7 +171,7 @@ The older motion-kit tools (`probe`, `cuts`, `measure`, `words`, `track`, `fit_e
 ```
 jobs/<name>/             one per video (see above)
 studio/                  the shared Remotion project; src/jobs/<name>/ per job, src/lib/ helpers
-templates/               brief.md and plan.json for new jobs
+templates/               brief.md and plan.json for new jobs, capture.mjs for product footage
 videos/<slug>/           library entries: AUDIT.md, SKILL.md, PROMPT.md, meta.json, audit/*.json, sheets/*.png
 INDEX.md, index.json     the library index
 patterns/                easing.md, transitions.md, sound.md, type.md, patterns.json

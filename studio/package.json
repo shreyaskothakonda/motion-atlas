@@ -4,7 +4,9 @@
   "description": "Motion Atlas: one Remotion project, one composition per job",
   "license": "UNLICENSED",
   "private": true,
-  "engines": { "node": "^20.19.0 || ^22.13.0 || >=24" },
+  "engines": {
+    "node": "^20.19.0 || ^22.13.0 || >=24"
+  },
   "dependencies": {
     "@remotion/cli": "4.0.548",
     "@remotion/fonts": "4.0.548",
@@ -22,6 +24,7 @@
     "@types/react": "19.3.0",
     "@types/web": "0.0.166",
     "eslint": "10.15.0",
+    "playwright": "^1.65.2",
     "prettier": "3.8.1",
     "typescript": "5.9.3"
   },
@@ -30,5 +33,7 @@
     "build": "remotion bundle",
     "lint": "eslint src && tsc"
   },
-  "allowScripts": { "esbuild": false }
+  "allowScripts": {
+    "esbuild": false
+  }
 }

@@ -24,3 +24,7 @@ pyloudnorm
 transformers
 mlx-whisper
 huggingface_hub
+# voice-over
+kokoro>=0.9.4
+# Kokoro's English G2P (misaki) loads this spaCy model; its runtime download fails inside a uv venv
+en_core_web_sm @ https://github.com/explosion/spacy-models/releases/download/en_core_web_sm-3.8.0/en_core_web_sm-3.8.0-py3-none-any.whl
