@@ -1,0 +1,14 @@
+{
+  "job": "__JOB__",
+  "fps": 30,
+  "width": 1920,
+  "height": 1080,
+  "grid": { "framesPerBeat": 15, "offset": 0, "beatsPerBar": 4 },
+  "music": null,
+  "references": [],
+  "shots": [
+    { "id": "open", "from": 0, "to": 119, "transition_in": "cut", "note": "placeholder: replace with the beat sheet" },
+    { "id": "middle", "from": 120, "to": 239, "transition_in": "cut", "note": "" },
+    { "id": "end", "from": 240, "to": 359, "transition_in": "cut", "note": "" }
+  ]
+}

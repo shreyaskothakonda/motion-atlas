@@ -1,0 +1,26 @@
+# core (from motion-kit)
+numpy
+scipy
+opencv-python-headless
+librosa
+soundfile
+# report
+matplotlib
+pillow
+fonttools
+brotli
+scikit-learn
+# picture
+scenedetect
+transnetv2-pytorch
+sam2
+ocrmac
+# sound
+torch
+torchaudio
+demucs
+beat-this
+pyloudnorm
+transformers
+mlx-whisper
+huggingface_hub

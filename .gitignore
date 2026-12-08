@@ -1,0 +1,52 @@
+# --- dependencies and environments ---
+node_modules/
+tools/.venv/
+.venv/
+__pycache__/
+*.pyc
+
+# --- build and render output ---
+cache/
+export/
+studio/out/
+studio/build/
+jobs/*/refs/
+jobs/*/out/
+jobs/*/check/
+
+# --- local backups ---
+.backup-editable/
+*.tgz
+
+# --- secrets ---
+.env
+.env.*
+!.env.example
+*.pem
+*.key
+
+# --- OS / editor ---
+.DS_Store
+Thumbs.db
+.idea/
+.vscode/
+
+# --- third-party agent skills (Remotion's own; restore with `npx skills` from studio/skills-lock.json) ---
+studio/.agents/
+
+# --- asset links (point into jobs/*/assets; `atlas new` recreates them) ---
+studio/public/*
+!studio/public/.gitkeep
+
+# --- client work: jobs, their compositions and the references audited for them ---
+jobs/*
+!jobs/.gitkeep
+studio/src/jobs/*
+!studio/src/jobs/_template/
+videos/*
+!videos/.gitkeep
+
+# --- library index, generated from videos/ by `atlas index` ---
+INDEX.md
+index.json
+patterns/

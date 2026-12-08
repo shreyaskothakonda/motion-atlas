@@ -1,0 +1,13 @@
+#!/usr/bin/env bash
+# atlas <tool> [args]   e.g.  atlas probe ref.mp4 analysis   |   atlas cuts analysis
+# Runs tools/<tool>.sh with bash, or tools/<tool>.py with the venv.
+set -euo pipefail
+T="$(cd "$(dirname "$0")" && pwd)/tools"
+NAME="${1:-}"; shift || true
+if [ -z "$NAME" ]; then
+  echo "tools:"; for f in "$T"/*.py "$T"/*.sh; do n=$(basename "$f"); [ "$n" = common.py ] || echo "  ${n%.*}"; done; exit 0
+fi
+if [ -f "$T/$NAME.sh" ]; then exec bash "$T/$NAME.sh" "$@"; fi
+[ -f "$T/$NAME.py" ] || { echo "no tool '$NAME'"; exit 2; }
+[ -x "$T/.venv/bin/python" ] || { echo "run $T/setup.sh first"; exit 2; }
+exec "$T/.venv/bin/python" "$T/$NAME.py" "$@"
