@@ -3,7 +3,7 @@ import plan from "../../../../jobs/__JOB__/plan.json";
 
 /**
  * __JOB__: every frame number in the film lives here or in plan.json.
- * plan.json (jobs/__JOB__/plan.json) holds the approved beat sheet: format,
+ * plan.json (jobs/__JOB__/plan.json) holds the beat sheet: format,
  * grid, music and shot boundaries; `atlas check` measures the render against
  * it, so change shot frames there, not here. Moves inside shots go below.
  * Frames are absolute, 0-based, at FPS.

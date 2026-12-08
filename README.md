@@ -38,12 +38,13 @@ Steps:
 1. Run ./atlas new <job name> and fill jobs/<job name>/brief.md from the above.
 2. Audit each reference with ./atlas audit and check the cuts by eye with ./atlas peek.
 3. Measure the music with ./atlas music <track> --job <job name>.
-4. Write plan.md and plan.json on the music's beat grid, render a storyboard with
-   ./atlas board, and stop for my approval.
-5. After I approve, build the composition in studio/src/jobs/<job name>/. Every text,
+4. Write plan.md and plan.json on the music's beat grid. Don't stop for my approval.
+5. Build the composition in studio/src/jobs/<job name>/. Every text,
    colour, asset, position and layer must be a Studio prop, never a literal in code.
    Studio must open with no errors or warnings.
 6. Render with ./atlas render, then run ./atlas check and fix what it flags.
+7. Only then send me the final video for review, with plan.md, CHECK.md and any calls
+   you made on my behalf.
 
 References give timing, motion and structure only. All content comes from my brief and
 assets.
@@ -69,10 +70,11 @@ Drive it from a coding agent opened in this folder, or by hand with `atlas`. Wit
 The make-video workflow:
 1. audits each reference into the library (or reuses it);
 2. measures your music's beat grid;
-3. writes a style plan and a beat sheet, with a storyboard board, **and waits for your OK**;
+3. writes a style plan and a beat sheet (no approval stop);
 4. builds the composition in `studio/`;
 5. renders to `jobs/spring-launch/out/`;
 6. writes `CHECK.md`: every planned cut vs where it landed, and pace and beat-lock next to the references.
+7. sends you the final video for review. That's the first time it asks you for anything.
 
 You can also skip steps 2–4 and just describe the video and attach paths in chat; the agent makes the job folder for you.
 
